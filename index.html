@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Hontralnw Network</title>
+
+<style>
+
+body{
+background: linear-gradient(135deg,#050b1f,#0b1f3a);
+color:white;
+font-family:Arial;
+text-align:center;
+margin:0;
+padding:0;
+}
+
+header{
+margin-top:120px;
+}
+
+h1{
+font-size:70px;
+color:#00c3ff;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #00c3ff;}
+to{ text-shadow:0 0 40px #00c3ff;}
+}
+
+.box{
+background:rgba(0,0,0,0.4);
+width:350px;
+margin:auto;
+margin-top:40px;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 20px #00c3ff;
+}
+
+button{
+background:#00c3ff;
+border:none;
+padding:12px 25px;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0099cc;
+}
+
+footer{
+margin-top:120px;
+opacity:0.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>HONTRALNW</h1>
+
+<p>Türkiye'nin yeni Minecraft sunucusu</p>
+
+</header>
+
+
+<div class="box">
+
+<h2>Sunucu IP</h2>
+
+<p id="ip">play.hontralnw.net</p>
+
+<button onclick="copyIP()">IP Kopyala</button>
+
+</div>
+
+
+<div class="box">
+
+<h2>Online Oyuncu</h2>
+
+<p id="playercount">Yükleniyor...</p>
+
+</div>
+
+
+<footer>
+
+<p>© 2026 Hontralnw Network</p>
+
+</footer>
+
+
+<script>
+
+function copyIP(){
+
+navigator.clipboard.writeText("play.hontralnw.net");
+
+alert("IP Kopyalandı!");
+}
+
+
+fetch("https://api.mcsrvstat.us/2/play.hontralnw.net")
+
+.then(res => res.json())
+
+.then(data => {
+
+if(data.online){
+
+document.getElementById("playercount").innerHTML =
+data.players.online + " / " + data.players.max;
+
+}else{
+
+document.getElementById("playercount").innerHTML =
+"Sunucu Kapalı";
+
+}
+
+});
+
+</script>
+
+
+</body>
+</html>
